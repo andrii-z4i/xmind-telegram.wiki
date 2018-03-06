@@ -1,0 +1,46 @@
+@startuml
+
+component Telegram
+
+package "Web" {
+    node "Web/Balancer" {
+        [LoadBalancer/Web]
+    }
+
+    node "Web/Command Acceptor" {
+        HTTP - [CommandAcceptor] : REST API
+        [CommandAcceptor]
+    }
+
+    [LoadBalancer/Web] --> HTTP : balances messages
+}
+
+package "Queue" {
+    node "Balancer" {
+        [LoadBalancer/Queue]
+    }
+    node "RabbitMq" {
+        [RabbitMq/Income]
+        [RabbitMq/Outcome]
+    }
+    node "TelegramNotifier" {
+        [TelegramPusher]
+    }
+    [LoadBalancer/Queue] --> [RabbitMq/Income] : balances to Queues
+    [TelegramPusher] --> [RabbitMq/Outcome] : consumes
+}
+ 
+package "Queue Consumer/Command Processor" {
+    [CommandProcessor]
+}
+
+[Telegram] --> [LoadBalancer/Web]
+[CommandAcceptor] --> [LoadBalancer/Queue] : puts commands
+[RabbitMq/Income] <-- [CommandProcessor] : proceeds commands
+[CommandProcessor] --> [RabbitMq/Outcome] : puts results
+[TelegramPusher] --> [Telegram] : pushes back
+
+
+
+
+@enduml
