@@ -1,0 +1,1 @@
+![Highlevel architecture](./out/diagram/diagram.png)
