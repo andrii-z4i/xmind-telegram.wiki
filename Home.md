@@ -24,3 +24,4 @@ docker cloud -> https://sloppy.io/
 mysql -> https://dev.mysql.com/downloads/
 
 
+[How to section](./howto.md)
