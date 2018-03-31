@@ -26,4 +26,4 @@ mysql -> https://dev.mysql.com/downloads/
 
 [How to section](./howto.md)
 
-[Use cases](./use-cases.md)
+[Use cases](./use-cases)
