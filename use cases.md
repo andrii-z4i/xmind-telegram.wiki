@@ -4,16 +4,16 @@
 
 a) User uploads file '.xmind' through the telegram to the Bot;
 
-b) User sends a command to create a new file;
+b) User sends a command to create a new file ```create file <name of file```;
 
 
 ## File commands
 
 User sends a command ```select <file name>``` and Bot stores chosen file as a current file.
 
-User can ask Bot to show the list of already existing files on the Bot side ```list files```.
+User can ask Bot to show the list of already existing files on the Bot side ```list files``` the Bot lists all files and virtual ids (index of files starting from 1).
 
-User can ask Bot to delete the file by file name. If user does this command on current file then Bot has to re-ask User if he wants to perform this action. If user confirms operation then Bot has to delete file and remember that there is no chosen file.
+User can ask Bot to delete the file by file name ```delete file <id>``` (id is a virtual id after list command). If user does this command on current file then Bot has to re-ask User if he wants to perform this action. If user confirms operation then Bot has to delete file and remember that there is no chosen file.
 
 
 ## Operations on '.xmind' file
