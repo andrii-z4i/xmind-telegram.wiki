@@ -1,3 +1,8 @@
+Write source code
+-------
+
+Navigate by url https://gist.github.com/sloria/7001839 to read about best practices we follow to write source code
+
 Develop command-acceptor
 -----
 
